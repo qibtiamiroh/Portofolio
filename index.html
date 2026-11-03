@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Portofolio profesional — Teknik Informatika, pengalaman kerja, dan keterampilan." />
+    <meta name="theme-color" content="#0b1528" />
+    <title>My Portfolio | Personal Website</title>
+
+    <!-- Favicon sederhana (tidak perlu file tambahan) -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23527fbd'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='700' text-anchor='middle' fill='%2310203a' font-family='sans-serif'%3EP%3C/text%3E%3C/svg%3E" />
+
+    <!-- Font (butuh internet; jika gagal, dipakai font cadangan sistem) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Jika JavaScript mati, tampilkan semua halaman secara berurutan -->
+    <noscript>
+      <style>
+        body { overflow: auto; }
+        .site-shell { height: auto; }
+        .page { display: block !important; position: relative; overflow: visible; margin-bottom: 40px; }
+      </style>
+    </noscript>
+  </head>
+
+  <body>
+    <!-- Kumpulan ikon (SVG sprite). Dipakai lewat <svg class="icon"><use href="#i-nama"/></svg> -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10v6"/><path d="M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+      <symbol id="i-briefcase" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
+      <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+      <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+    </svg>
+
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <div class="site-shell">
+
+      <!-- ================= TOPBAR & NAVIGASI ================= -->
+      <header class="topbar">
+        <a class="brand" href="#home" data-page="home" aria-label="Kembali ke Home">
+          <span class="brand-mark">P</span>
+          <span>PORTFOLIO<span class="brand-dot">.</span></span>
+        </a>
+
+        <button type="button" class="mobile-menu" id="mobileMenu" aria-label="Buka navigasi" aria-expanded="false" aria-controls="mainNav"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg></button>
+
+        <nav class="nav" id="mainNav" aria-label="Navigasi utama">
+          <button type="button" class="nav-link active" data-page="home">Home</button>
+          <button type="button" class="nav-link" data-page="about">About</button>
+          <button type="button" class="nav-link" data-page="education">Education</button>
+          <button type="button" class="nav-link" data-page="experience">Experience</button>
+          <button type="button" class="nav-link" data-page="skills">Skills</button>
+          <button type="button" class="nav-link" data-page="certificates">Certificates</button>
+          <button type="button" class="nav-link" data-page="projects">Projects</button>
+          <button type="button" class="nav-link" data-page="contact">Contact</button>
+        </nav>
+      </header>
+
+      <!-- ================= KONTEN ================= -->
+      <main class="main-stage">
+
+        <!-- ---------- 01. HOME ---------- -->
+        <section class="page active" id="home" aria-labelledby="home-title">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span> OPEN TO OPPORTUNITIES</div>
+            <p class="hello">Halo, saya</p>
+            <!-- GANTI: "Nama Kamu" dengan nama aslimu -->
+            <h1 id="home-title">Qibti Amiroh <span class="gradient-text">Rihadatul 'Aisy</span></h1>
+            <h2>Lulusan Teknik Informatika</h2>
+            <p class="lead">Memiliki pengetahuan dasar di bidang teknologi informasi serta pengalaman dalam pelayanan pelanggan dan operasional usaha. Siap belajar, beradaptasi, dan mengembangkan kemampuan di lingkungan kerja baru.</p>
+
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" data-page="about">Jelajahi Portofolio <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></button>
+              <button type="button" class="btn btn-ghost" data-page="contact">Hubungi Saya</button>
+            </div>
+
+            <div class="hero-meta">
+              <span><b>2026</b> · Lulusan S1</span>
+              <span class="meta-divider" aria-hidden="true"></span>
+              <span>Ngasinan RT/RW 06/04 Kwarasan, Grogol, Sukoharjo, Jawa Tengah, Indonesia</span>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="orbit orbit-a" aria-hidden="true"></div>
+            <div class="orbit orbit-b" aria-hidden="true"></div>
+
+            <div class="profile-card">
+              <div class="profile-top"><span>PERSONAL PROFILE</span><span class="card-dots" aria-hidden="true">•••</span></div>
+
+              <div class="photo-frame profile-photo">
+                <img src="assets/foto.jpeg" alt="Foto profil" width="800" height="1200" decoding="async" fetchpriority="high" />
+                <span class="photo-fallback">Tambahkan foto profil</span>
+              </div>
+
+              <!-- GANTI: nama aslimu -->
+              <div class="profile-name">Qibti Amiroh Rihadatul 'Aisy</div>
+              <div class="profile-role">Informatics Engineering Graduate</div>
+              <div class="profile-tags"><span>IT</span><span>Administration</span><span>Customer Service</span></div>
+              <div class="profile-line"></div>
+              <div class="profile-bottom"><span>PORTFOLIO 2026</span></div>
+            </div>
+
+            <div class="floating-chip chip-top" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bulb"/></svg> Universitas Duta Bangsa Surakarta</div>
+            <div class="floating-chip chip-bottom" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> IPK 3.87</div>
+          </div>
+        </section>
+
+        <!-- ---------- 02. ABOUT ---------- -->
+        <section class="page" id="about" aria-labelledby="about-title">
+          <div class="section-heading">
+            <div class="eyebrow">GET TO KNOW ME</div>
+            <h1 id="about-title">About <span class="gradient-text">Me.</span></h1>
+            <p>Ringkasan singkat mengenai latar belakang dan cara saya bekerja.</p>
+          </div>
+
+          <div class="about-grid">
+            <article class="glass-card about-main">
+              <div class="about-intro">
+                <div class="photo-frame about-photo">
+                  <img src="assets/foto.jpeg" alt="Foto profil" width="800" height="1200" decoding="async" />
+                  <span class="photo-fallback">FOTO PROFIL</span>
+                </div>
+                <div class="about-intro-copy">
+                  <div class="card-kicker">PROFILE SUMMARY</div>
+                  <h2>Belajar, berkembang,<br /><span class="muted-heading">dan berkontribusi.</span></h2>
+                </div>
+              </div>
+              <p>Saya lulusan S1 Teknik Informatika yang memiliki pengetahuan dasar dalam pemrograman, pengolahan data, basis data, dan pengembangan web, serta pengalaman dalam pelayanan pelanggan, transaksi penjualan, dan operasional usaha.</p>
+              <p>Memiliki ketelitian, tanggung jawab, kemampuan bekerja sama, serta kemauan untuk terus belajar dan mengembangkan keterampilan di lingkungan kerja yang baru.</p>
+            </article>
+
+            <div class="about-side">
+              <article class="mini-card">
+                <span class="mini-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg></span>
+                <div><small>DOMISILI</small><b>Ngasinan RT/RW 06/04 Kwarasan, Grogol, Sukoharjo, Jawa Tengah, Indonesia</b></div>
+              </article>
+              <article class="mini-card">
+                <span class="mini-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cap"/></svg></span>
+                <div><small>PENDIDIKAN</small><b>S1 Teknik Informatika</b></div>
+              </article>
+              <article class="mini-card">
+                <span class="mini-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-compass"/></svg></span>
+                <div><small>ARAH KARIER</small><b>IT maupun non-IT</b></div>
+              </article>
+              <article class="mini-card">
+                <span class="mini-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg></span>
+                <div><small>NILAI KERJA</small><b>Teliti · Bertanggung jawab · Mau belajar</b></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- 03. EDUCATION ---------- -->
+        <section class="page" id="education" aria-labelledby="education-title">
+          <div class="section-heading">
+            <div class="eyebrow">MY BACKGROUND</div>
+            <h1 id="education-title">Education <span class="gradient-text">&amp; Credentials.</span></h1>
+            <p>Riwayat pendidikan dan sertifikasi kompetensi.</p>
+          </div>
+
+          <div class="timeline">
+            <article class="timeline-card featured">
+              <div class="timeline-date">2022 — 2026</div>
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <span class="card-kicker">BACHELOR'S DEGREE</span>
+                <h2>Universitas Duta Bangsa Surakarta</h2>
+                <p class="degree">S1 Teknik Informatika</p>
+                <p>Mempelajari dasar pemrograman, pengembangan web, basis data, jaringan komputer, analisis data, serta teknologi machine learning dan kecerdasan buatan.</p>
+              </div>
+            </article>
+
+            <article class="timeline-card">
+              <div class="timeline-date">03 JUN 2026 — 03 JUN 2029</div>
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <span class="card-kicker">PROFESSIONAL CERTIFICATION</span>
+                <h2>Pemrogram Web Junior</h2>
+                <p class="degree">LSP Telematika Professional Indonesia</p>
+                <p>Sertifikasi kompetensi bidang pemrograman web.</p>
+              </div>
+            </article>
+
+            <article class="timeline-card">
+              <div class="timeline-date">OKT 2026</div>
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <span class="card-kicker">ENGLISH PROFICIENCY</span>
+                <h2>EPT — Score 500</h2>
+                <p class="degree">English Proficiency Test</p>
+                <p>Skor tes kemampuan bahasa Inggris: 500.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ---------- 04. EXPERIENCE ---------- -->
+        <section class="page" id="experience" aria-labelledby="experience-title">
+          <div class="section-heading">
+            <div class="eyebrow">WORK JOURNEY</div>
+            <h1 id="experience-title">Work <span class="gradient-text">Experience.</span></h1>
+            <p>Pengalaman pelayanan, transaksi, dan operasional kerja.</p>
+          </div>
+
+          <div class="experience-list">
+            <article class="experience-card">
+              <div class="exp-number">01</div>
+              <div class="exp-body">
+                <div class="exp-head">
+                  <div>
+                    <h2>Lengo Klentik</h2>
+                    <p class="exp-role">Pekerja Lepas · Operasional dan Pengemasan</p>
+                  </div>
+                  <span class="exp-date">Feb 2026 — Sekarang</span>
+                </div>
+                <ul>
+                  <li>Mengemas pesanan makanan tradisional sesuai permintaan pelanggan.</li>
+                  <li>Membeli bahan yang dibutuhkan untuk proses produksi.</li>
+                  <li>Membantu persiapan dan proses pembuatan produk makanan.</li>
+                  <li>Memeriksa jumlah serta kelengkapan pesanan sebelum dikemas.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="experience-card">
+              <div class="exp-number">02</div>
+              <div class="exp-body">
+                <div class="exp-head">
+                  <div>
+                    <h2>Alva Food and Beverages</h2>
+                    <p class="exp-role">Crew Booth Minuman</p>
+                  </div>
+                  <span class="exp-date">24 Mei — 06 Okt 2024</span>
+                </div>
+                <ul>
+                  <li>Menyiapkan dan menyajikan minuman sesuai pesanan pelanggan.</li>
+                  <li>Memberikan pelayanan kepada pelanggan dan menerima pembayaran.</li>
+                  <li>Mencatat transaksi penjualan serta membantu pengelolaan stok bahan.</li>
+                  <li>Menjaga kebersihan dan kerapian area booth.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="experience-card">
+              <div class="exp-number">03</div>
+              <div class="exp-body">
+                <div class="exp-head">
+                  <div>
+                    <h2>Rency Parfume</h2>
+                    <p class="exp-role">Pelayanan Toko dan Kasir</p>
+                  </div>
+                  <span class="exp-date">31 Jan — 27 Agu 2023</span>
+                </div>
+                <ul>
+                  <li>Melayani pelanggan dan membantu memilih produk parfum.</li>
+                  <li>Menata produk agar tersusun rapi dan mudah ditemukan.</li>
+                  <li>Melayani transaksi pembayaran dan mencatat penjualan.</li>
+                  <li>Menjaga kebersihan serta kerapian area toko.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ---------- 05. SKILLS ---------- -->
+        <section class="page" id="skills" aria-labelledby="skills-title">
+          <div class="section-heading">
+            <div class="eyebrow">WHAT I CAN DO</div>
+            <h1 id="skills-title">Skills &amp; <span class="gradient-text">Strengths.</span></h1>
+            <p>Keterampilan dikelompokkan berdasarkan bidang dan tingkat penguasaan.</p>
+          </div>
+
+          <div class="skills-grid">
+            <article class="glass-card skill-card">
+              <div class="skill-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"/></svg></div>
+              <h2>IT &amp; Digital</h2>
+              <p class="skill-level">PENGETAHUAN DASAR</p>
+              <div class="skill-tags">
+                <span>Python</span>
+                <span>Data Processing</span>
+                <span>Data Cleaning</span>
+                <span>Machine Learning</span>
+                <span>CatBoost</span>
+                <span>Streamlit</span>
+                <span>SQL &amp; Database</span>
+                <span>HTML &amp; CSS</span>
+                <span>Microsoft Word</span>
+                <span>PowerPoint</span>
+                <span>Excel</span>
+              </div>
+            </article>
+
+            <article class="glass-card skill-card">
+              <div class="skill-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-briefcase"/></svg></div>
+              <h2>Workplace Skills</h2>
+              <p class="skill-level">KETERAMPILAN KERJA</p>
+              <div class="skill-tags">
+                <span>Pelayanan pelanggan</span>
+                <span>Kasir &amp; transaksi</span>
+                <span>Kerja sama tim</span>
+                <span>Ketelitian</span>
+                <span>Mengikuti instruksi</span>
+                <span>Pengelolaan stok</span>
+              </div>
+            </article>
+
+            <article class="glass-card skill-card strength-card">
+              <div class="skill-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg></div>
+              <h2>Personal Strengths</h2>
+              <p class="skill-level">NILAI YANG SAYA UTAMAKAN</p>
+              <ul class="strength-list">
+                <li>Teliti dan bertanggung jawab</li>
+                <li>Mudah beradaptasi</li>
+                <li>Disiplin dan sabar</li>
+                <li>Mau belajar hal baru</li>
+                <li>Mampu bekerja sama</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- ---------- 06. CERTIFICATES ---------- -->
+        <section class="page" id="certificates" aria-labelledby="certificates-title">
+          <div class="section-heading">
+            <div class="eyebrow">CONTINUOUS LEARNING</div>
+            <h1 id="certificates-title">Certificates <span class="gradient-text">&amp; Training.</span></h1>
+            <p>Sertifikasi dan pelatihan yang mendukung pengembangan kompetensi.</p>
+          </div>
+
+          <div class="cert-layout">
+            <article class="glass-card cert-feature">
+              <span class="cert-symbol" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-award"/></svg></span>
+              <span class="card-kicker">CERTIFICATION</span>
+              <h2>Pemrogram Web Junior</h2>
+              <p>LSP Telematika Professional Indonesia</p>
+              <div class="cert-footer">
+                <span>Terbit: 03 Juni 2026</span>
+                <span>Berlaku hingga: 03 Juni 2029</span>
+              </div>
+            </article>
+
+            <article class="glass-card training-card">
+              <span class="card-kicker">SELECTED SEMINARS &amp; MINI BOOTCAMP</span>
+              <div class="training-item">
+                <b>Web Development for Beginner</b>
+                <span>Mini Bootcamp · PT Widya Kreasi Bangsa · 18 Mar 2024</span>
+              </div>
+              <div class="training-item">
+                <b>AI untuk Programmer: Menulis Kode Dalam Sekejap</b>
+                <span>Fakultas Ilmu Komputer UDB · 21 Jun 2025</span>
+              </div>
+              <div class="training-item">
+                <b>Introduction to Flutter</b>
+                <span>PT Widya Kreasi Bangsa · 16 Okt 2023</span>
+              </div>
+              <div class="training-item">
+                <b>Introduction to IoT</b>
+                <span>PT Widya Kreasi Bangsa · 13 Sep 2023</span>
+              </div>
+              <div class="training-item">
+                <b>Communication Bootcamp: Siap Hadapi Dunia Magang</b>
+                <span>Fakultas Ilmu Komputer UDB · 2025</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ---------- 07. PROJECTS ---------- -->
+        <section class="page" id="projects" aria-labelledby="projects-title">
+          <div class="section-heading">
+            <div class="eyebrow">SELECTED WORK</div>
+            <h1 id="projects-title">My <span class="gradient-text">Projects.</span></h1>
+            <p>Proyek akademik dan pribadi, lengkap dengan teknologi yang digunakan dan kontribusi saya.</p>
+          </div>
+
+          <div class="project-grid">
+            <article class="glass-card project-card is-featured">
+              <figure class="project-media">
+                <img src="assets/projects/google-ads.jpg" alt="Dashboard Streamlit Efektivitas Google Ads" width="1200" height="439" loading="lazy" decoding="async" />
+                <span class="media-fallback" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"/></svg><b>Klasifikasi Efektivitas Google Ads</b></span>
+              </figure>
+              <div class="project-body">
+                <div class="project-top"><span class="project-no">01</span><span class="project-type">Machine Learning</span></div>
+                <h2>Klasifikasi Efektivitas Google Ads</h2>
+                <p class="project-desc">Model klasifikasi yang menilai efektivitas kampanye Google Ads ke dalam empat kategori: Sangat Efektif, Efektif, Kurang Efektif, dan Tidak Efektif. Dilatih dengan CatBoost pada 2.600 data kampanye lewat tahapan CRISP-DM. Akurasinya 97%, dan hasilnya ditampilkan di dashboard Streamlit.</p>
+                <div class="skill-tags"><span>Python</span><span>CatBoost</span><span>Streamlit</span><span>CRISP-DM</span></div>
+                <div class="project-meta"><span class="card-kicker">KONTRIBUSI</span><b>Menyusun skripsi dan menjadi penulis utama artikel jurnalnya</b></div>
+                <div class="project-links">
+                  <a class="project-link" href="https://ejournal.itn.ac.id/jati/article/view/19375" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file"/></svg> Artikel jurnal (JATI 2026)</a>
+                  <a class="project-link" href="https://eprints.udb.ac.id/id/eprint/5197/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file"/></svg> Skripsi di repositori UDB</a>
+                  <a class="project-link" href="https://https://app-ads-dashboard.streamlit.app/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg> Web dashboard</a>
+                </div>
+              </div>
+            </article>
+            <article class="glass-card project-card">
+              <figure class="project-media">
+                <img src="assets/projects/smart-water-heater.jpg" alt="Rangkaian Smart Water Heater" width="317" height="213" loading="lazy" decoding="async" />
+                <span class="media-fallback" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-rocket"/></svg><b>Smart Water Heater</b></span>
+              </figure>
+              <div class="project-body">
+                <div class="project-top"><span class="project-no">02</span><span class="project-type">IoT</span></div>
+                <h2>Smart Water Heater</h2>
+                <p class="project-desc">Pemanas air otomatis berbasis ESP32 dengan batas suhu 33°C. Sensor DS18B20 membaca suhu air, pemanas mati sendiri saat batas tercapai, dan kondisinya dikirim ke Telegram setiap 3 menit. Suhu air stabil dengan selisih maksimal ±0,8°C dan penggunaan energi turun hingga 25%.</p>
+                <div class="skill-tags"><span>ESP32</span><span>DS18B20</span><span>Telegram</span></div>
+                <div class="project-meta"><span class="card-kicker">KONTRIBUSI</span><b>Berkontribusi dalam penyusunan sebagian besar bagian artikel bersama tim yang terdiri dari tiga orang, dengan porsi penulisan sekitar 80%.</b></div>
+                <div class="project-links">
+                  <a class="project-link" href="https://ojs.udb.ac.id/Senatib/article/view/5491" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file"/></svg> Artikel prosiding (SENATIB 2025)</a>
+                </div>
+              </div>
+            </article>
+            <article class="glass-card project-card">
+              <figure class="project-media">
+                <img src="assets/projects/udb-foods.jpg" alt="Tampilan aplikasi UDB FOODS" width="800" height="1334" loading="lazy" decoding="async" />
+                <span class="media-fallback" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"/></svg><b>UDB FOODS</b></span>
+              </figure>
+              <div class="project-body">
+                <div class="project-top"><span class="project-no">03</span><span class="project-type">Aplikasi Mobile</span></div>
+                <h2>Aplikasi Pemesanan Makanan UDB FOODS</h2>
+                <p class="project-desc">Aplikasi mobile untuk memesan makanan di lingkungan kampus UDB langsung dari ponsel. Fitur utamanya beranda dengan banner promo, daftar menu beserta rating, keranjang, riwayat pesanan, dan profil.</p>
+                <div class="skill-tags"><span>Flutter</span></div>
+                <div class="project-meta"><span class="card-kicker">KONTRIBUSI</span><b>Berkontribusi dalam pengembangan sebagian besar kode program, dengan porsi pengerjaan sekitar 70% bersama satu anggota tim lainnya</b></div>
+                <div class="project-links">
+                  <a class="project-link" href="https://github.com/qibtiamiroh/Aplikasi-Pemesanan-Makanan-Kampus-UDB-FOODS-" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"/></svg> Source code</a>
+                  <a class="project-link" href="https://www.youtube.com/watch?v=SODxLbA2J7M" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play"/></svg> Video demo</a>
+                </div>
+              </div>
+            </article>
+            <article class="glass-card project-card">
+              <figure class="project-media">
+                <img src="assets/projects/web-pemesanan.jpg" alt="Beranda website T&Q Foods" width="1200" height="674" loading="lazy" decoding="async" />
+                <span class="media-fallback" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"/></svg><b>Website Pemesanan Makanan</b></span>
+              </figure>
+              <div class="project-body">
+                <div class="project-top"><span class="project-no">04</span><span class="project-type">Web</span></div>
+                <h2>Website Pemesanan Makanan</h2>
+                <p class="project-desc">Website T&amp;Q Foods untuk melihat menu dan memesan makanan secara online, dengan banner promo serta halaman Beranda, Menu, About, dan Contact.</p>
+                <div class="skill-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                <div class="project-meta"><span class="card-kicker">KONTRIBUSI</span><b>Berkontribusi dalam pengembangan sebagian besar kode program, dengan porsi pengerjaan sekitar 70% bersama satu anggota tim lainnya</b></div>
+                <div class="project-links">
+                  <!-- GANTI: tempel link Google Drive proyek (pastikan akses: "Siapa saja yang memiliki link") -->
+                  <a class="project-link" href="https://https://drive.google.com/drive/folders/1_Vlmf7XgYrJgT8t2nj32_oQbafia3M5gnVt9Jg0pC4uy-X375si8V8HOQSNMuOIdRx-nj9bv?usp=sharing" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg> Berkas proyek (Google Drive)</a>
+                </div>
+              </div>
+            </article>
+            <article class="glass-card project-card">
+              <figure class="project-media">
+                <img src="assets/projects/webmiktoon.jpg" alt="Desain aplikasi Webmiktoon di Figma" width="1200" height="960" loading="lazy" decoding="async" />
+                <span class="media-fallback" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg><b>Webmiktoon</b></span>
+              </figure>
+              <div class="project-body">
+                <div class="project-top"><span class="project-no">05</span><span class="project-type">UI/UX</span></div>
+                <h2>Webmiktoon</h2>
+                <p class="project-desc">Desain aplikasi baca komik dan webtoon: login, beranda, daftar komik, jadwal rilis, riwayat bacaan, unduhan, dan profil. Dibuat dari nol di Figma.</p>
+                <div class="skill-tags"><span>Figma</span></div>
+                <div class="project-meta"><span class="card-kicker">KONTRIBUSI</span><b>Merancang seluruh desain dari awal hingga prototype interaktif</b></div>
+                <div class="project-links">
+                  <a class="project-link" href="https://www.figma.com/design/2ckuE1mHPfnToPu2Jb4LNT/Tugas-IMK?node-id=0-1&amp;t=mzwlKZvxUk8RnKwh-1" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg> Lihat desain di Figma</a>
+                </div>
+              </div>
+            </article>
+            <article class="glass-card project-card">
+              <figure class="project-media">
+                <img src="assets/projects/instagram.jpg" alt="Artikel penelitian keamanan dan privasi Instagram" width="357" height="511" loading="lazy" decoding="async" />
+                <span class="media-fallback" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file"/></svg><b>Analisis Keamanan Instagram</b></span>
+              </figure>
+              <div class="project-body">
+                <div class="project-top"><span class="project-no">06</span><span class="project-type">Penelitian</span></div>
+                <h2>Analisis Keamanan Instagram</h2>
+                <p class="project-desc">Penelitian tentang keamanan dan privasi data pengguna Instagram saat menghadapi ancaman phishing, memakai kuesioner dan wawancara. Hasilnya menunjukkan perbedaan yang signifikan antara kelompok kontrol dan kelompok eksperimen dalam pemahaman, perilaku, dan kesadaran terhadap phishing.</p>
+                <div class="skill-tags"><span>Penelitian kuantitatif</span><span>Kuesioner</span></div>
+                <div class="project-meta"><span class="card-kicker">KONTRIBUSI</span><b>Berkontribusi dalam penyusunan sebagian besar bagian artikel ilmiah, mulai dari penulisan awal hingga penyelesaian naskah, sebagai penulis kedua dari tiga penulis.</b></div>
+                <div class="project-links">
+                  <a class="project-link" href="https://www.ojs.udb.ac.id/Senatib/article/view/4609" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-file"/></svg> Artikel prosiding (SENATIB)</a>
+                </div>
+              </div>
+            </article>
+            <article class="glass-card project-card">
+              <figure class="project-media">
+                <img src="assets/projects/web-penjualan-motor.jpg" alt="Beranda sistem informasi penjualan motor" width="1200" height="559" loading="lazy" decoding="async" />
+                <span class="media-fallback" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"/></svg><b>Sistem Informasi Penjualan Motor</b></span>
+              </figure>
+              <div class="project-body">
+                <div class="project-top"><span class="project-no">07</span><span class="project-type">Web</span></div>
+                <h2>Sistem Informasi Penjualan Motor</h2>
+                <p class="project-desc">Sistem informasi berbasis web untuk PT. Prime Cycle Shop untuk mengelola data motor, data operator (karyawan), dan transaksi penjualan. Menunya terdiri dari Master Produk, Master Operator, dan Master Transaksi, lengkap dengan fitur tambah produk, pencatatan transaksi baru, dan logout.</p>
+                <!-- GANTI: sesuaikan daftar teknologi dengan yang benar-benar dipakai (bahasa pemrograman backend, database, dll.) -->
+                <div class="skill-tags"><span>Web</span><span>Bootstrap</span><span>CRUD data</span></div>
+                <!-- GANTI: sesuaikan kontribusi dengan peranmu yang sebenarnya -->
+                <div class="project-meta"><span class="card-kicker">KONTRIBUSI</span><b>Merancang dan mengembangkan fitur pengelolaan data motor, operator, dan transaksi penjualan</b></div>
+                <div class="project-links">
+                  <a class="project-link" href="https://youtu.be/rgsuDhVcsBI" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play"/></svg> Video demo</a>
+                </div>
+              </div>
+            </article>
+            <article class="glass-card project-card">
+              <figure class="project-media">
+                <img src="assets/projects/apk-penjualan-perhiasan.png" alt="Rancangan tampilan aplikasi rekomendasi perhiasan" width="1080" height="1920" loading="lazy" decoding="async" />
+                <span class="media-fallback" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sparkles"/></svg><b>Sistem Rekomendasi Perhiasan</b></span>
+              </figure>
+              <div class="project-body">
+                <div class="project-top"><span class="project-no">08</span><span class="project-type">UI/UX</span></div>
+                <h2>Sistem Rekomendasi Perhiasan</h2>
+                <p class="project-desc">Rancangan tampilan aplikasi mobile yang merekomendasikan perhiasan kepada pengguna. Fitur yang dirancang: login, beranda dengan pencarian, kategori (cincin, kalung, gelang), produk trending dan brand populer, katalog dengan filter (kategori, jenis bahan, rentang harga), detail produk beserta rekomendasi produk serupa, koleksi musiman, serta ulasan dan rating produk.</p>
+                <div class="skill-tags"><span>Figma</span><span>Wireframe</span><span>UI/UX</span></div>
+                <!-- GANTI: sesuaikan kontribusi dengan peranmu yang sebenarnya -->
+                <div class="project-meta"><span class="card-kicker">KONTRIBUSI</span><b>Merancang alur dan wireframe aplikasi, dari login hingga ulasan produk</b></div>
+                <div class="project-links">
+                  <a class="project-link" href="https://www.figma.com/design/a3TBGPUj61mr6ScaLsV1cc/Sistem-Rekomendasi-Perhiasan?node-id=0-1&amp;t=HX6aKvvpePeyJ16p-1" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg> Lihat desain di Figma</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ---------- 08. CONTACT ---------- -->
+        <section class="page" id="contact" aria-labelledby="contact-title">
+          <div class="contact-layout">
+            <div>
+              <div class="eyebrow">LET'S CONNECT</div>
+              <h1 id="contact-title">Let's work<br /><span class="gradient-text">together.</span></h1>
+              <p class="lead">Terbuka untuk kesempatan kerja, magang, dan pengalaman baru. Silakan hubungi saya melalui informasi kontak berikut.</p>
+            </div>
+
+            <!-- GANTI: isi dengan kontak aktif sebelum website dipublikasikan -->
+            <div class="glass-card contact-card">
+              <span class="card-kicker">CONTACT INFORMATION</span>
+              <div class="contact-row">
+                <span aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></span>
+                <div><small>EMAIL</small><b>qibtiamiroh@gmail.com</b></div>
+              </div>
+              <div class="contact-row">
+                <span aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></span>
+                <div><small>PHONE / WHATSAPP</small><b>085198108868</b></div>
+              </div>
+              <div class="contact-row">
+                <span aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg></span>
+                <div><small>LINKEDIN</small><b>www.linkedin.com/in/qibti-amiroh-615512290</b></div>
+              </div>
+              <div class="contact-row">
+                <span aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-github"/></svg></span>
+                <div><small>GITHUB</small><b>https://github.com/qibtiamiroh</b></div>
+              </div>
+              <p class="contact-note">Silakan ganti informasi contoh ini dengan kontak aktif sebelum website dipublikasikan.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- ================= FOOTER ================= -->
+      <footer class="bottombar">
+        <span class="copyright">© 2026<span class="copyright-long"> · My PORTFOLIO</span></span>
+        <div class="page-controls">
+          <button type="button" id="prevPage" class="arrow-btn" aria-label="Halaman sebelumnya"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-left"/></svg></button>
+          <span id="pageCounter" aria-live="polite">01 / 08</span>
+          <button type="button" id="nextPage" class="arrow-btn" aria-label="Halaman berikutnya"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-right"/></svg></button>
+        </div>
+        <span class="footer-note">DESIGNED TO GROW</span>
+      </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
